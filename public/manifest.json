@@ -1,0 +1,18 @@
+{
+  "name": "RoboBuddy - Kids Task & Voice Reminder Bot",
+  "short_name": "RoboBuddy",
+  "description": "Fun interactive voice reminder bot for kids' daily habits and chores",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/bot-icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
