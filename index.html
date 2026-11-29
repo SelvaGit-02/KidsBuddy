@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>RoboBuddy - Kids Task & Voice Reminder Bot</title>
+    
+    <!-- PWA & Mobile Meta Tags for Android & iOS -->
+    <meta name="theme-color" content="#4f46e5" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="KidsBot" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="./bot-icon.svg" />
+    <link rel="apple-touch-icon" href="./bot-icon.svg" />
+    
+    <!-- Google Fonts for Friendly Kids Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="./assets/index-Xh7Tsuos.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B9ABVFrH.css">
+  </head>
+  <body class="bg-slate-900 text-slate-100 min-h-screen selection:bg-pink-500 selection:text-white antialiased font-['Fredoka',sans-serif]">
+    <div id="root"></div>
+    <script>
+      // Register service worker for offline/Android PWA
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(err => {
+            console.log('SW registration error:', err);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
