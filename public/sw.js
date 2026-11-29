@@ -1,10 +1,10 @@
 // Service Worker for RoboBuddy PWA
 const CACHE_NAME = 'robobuddy-cache-v1';
 const ASSETS_TO_CACHE = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/bot-icon.svg'
+  './',
+  './index.html',
+  './manifest.json',
+  './bot-icon.svg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -54,7 +54,7 @@ self.addEventListener('notificationclick', (event) => {
         }
         return client.focus();
       }
-      return clients.openWindow('/');
+      return clients.openWindow('./');
     })
   );
 });

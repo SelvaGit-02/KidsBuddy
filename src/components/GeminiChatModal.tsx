@@ -198,7 +198,7 @@ export const GeminiChatModal: React.FC<GeminiChatModalProps> = ({
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-500 to-pink-500 p-0.5 shadow-md">
               <div className="w-full h-full bg-slate-900 rounded-[14px] flex items-center justify-center">
-                <img src="/bot-icon.svg" alt="RoboBuddy" className="w-7 h-7 object-contain" />
+                <img src="./bot-icon.svg" alt="RoboBuddy" className="w-7 h-7 object-contain" />
               </div>
             </div>
             <div>
@@ -265,7 +265,7 @@ export const GeminiChatModal: React.FC<GeminiChatModalProps> = ({
               >
                 {isBot && (
                   <div className="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center flex-shrink-0 mt-1">
-                    <img src="/bot-icon.svg" alt="Bot" className="w-5 h-5" />
+                    <img src="./bot-icon.svg" alt="Bot" className="w-5 h-5" />
                   </div>
                 )}
 

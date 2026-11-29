@@ -55,7 +55,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="relative group cursor-pointer" onClick={handleUnlockAudio}>
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-sky-500 via-indigo-600 to-pink-500 p-0.5 shadow-md shadow-sky-500/20 animate-pulse-glow">
               <div className="w-full h-full bg-slate-900 rounded-[14px] flex items-center justify-center overflow-hidden">
-                <img src="/bot-icon.svg" alt="RoboBuddy" className="w-8 h-8 sm:w-9 sm:h-9 object-contain transform group-hover:scale-110 transition-transform" />
+                <img src="./bot-icon.svg" alt="RoboBuddy" className="w-8 h-8 sm:w-9 sm:h-9 object-contain transform group-hover:scale-110 transition-transform" />
               </div>
             </div>
             <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-slate-900" title="Bot Online"></span>

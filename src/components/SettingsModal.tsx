@@ -101,7 +101,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       if (perm === 'granted') {
         new Notification('RoboBuddy Ready!', {
           body: 'Task voice reminders and alerts are active!',
-          icon: '/bot-icon.svg'
+          icon: './bot-icon.svg'
         });
       }
     }

@@ -173,8 +173,8 @@ class ReminderEngine {
       try {
         new Notification(`⏰ RoboBuddy Task Alert!`, {
           body: `${task.title} - ${task.voiceMessage}`,
-          icon: '/bot-icon.svg',
-          badge: '/bot-icon.svg',
+          icon: './bot-icon.svg',
+          badge: './bot-icon.svg',
           tag: `task-${task.id}`
         } as NotificationOptions);
       } catch (e) {

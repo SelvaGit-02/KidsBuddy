@@ -113,7 +113,7 @@ export const ActiveReminderModal: React.FC<ActiveReminderModalProps> = ({
           <div className="w-full h-full rounded-3xl bg-gradient-to-tr from-sky-400 via-purple-500 to-pink-500 p-1 shadow-lg shadow-sky-500/30">
             <div className="w-full h-full bg-slate-900 rounded-[22px] flex items-center justify-center overflow-hidden">
               <img
-                src="/bot-icon.svg"
+                src="./bot-icon.svg"
                 alt="RoboBuddy"
                 className="w-16 h-16 object-contain transform animate-pulse"
               />
