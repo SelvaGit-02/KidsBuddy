@@ -12,7 +12,8 @@ import {
   ExternalLink,
   ShieldCheck,
   Sparkles,
-  Users
+  Users,
+  Pencil
 } from 'lucide-react';
 import { BotSettings, KidProfile } from '../types';
 import { audioService } from '../services/audioService';
@@ -39,6 +40,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [profiles, setProfiles] = useState<KidProfile[]>(initialProfiles);
   const [newKidName, setNewKidName] = useState<string>('');
   const [newKidAvatar, setNewKidAvatar] = useState<string>('🦁');
+  const [editingKidId, setEditingKidId] = useState<string | null>(null);
+  const [editKidName, setEditKidName] = useState<string>('');
+  const [editKidAvatar, setEditKidAvatar] = useState<string>('🦁');
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [geminiTestStatus, setGeminiTestStatus] = useState<'idle' | 'testing' | 'success' | 'error'>('idle');
   const [showApiKey, setShowApiKey] = useState<boolean>(false);
@@ -127,6 +131,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       return;
     }
     setProfiles(profiles.filter((p) => p.id !== id));
+  };
+
+  const handleStartEditKid = (kid: KidProfile) => {
+    setEditingKidId(kid.id);
+    setEditKidName(kid.name);
+    setEditKidAvatar(kid.avatar);
+  };
+
+  const handleSaveEditKid = (id: string) => {
+    const trimmed = editKidName.trim();
+    if (!trimmed) return;
+    setProfiles((prev) =>
+      prev.map((p) => (p.id === id ? { ...p, name: trimmed, avatar: editKidAvatar } : p))
+    );
+    setEditingKidId(null);
   };
 
   const handleSaveAll = () => {
@@ -373,28 +392,91 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
             {/* List of profiles */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
-              {profiles.map((p) => (
-                <div
-                  key={p.id}
-                  className="flex items-center justify-between bg-slate-900/80 p-2.5 rounded-xl border border-slate-700/60 text-xs"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg">{p.avatar}</span>
-                    <span className="font-bold text-white">{p.name}</span>
-                    <span className="text-amber-400 font-semibold font-mono">⭐ {p.stars}</span>
+              {profiles.map((p) => {
+                const isEditing = editingKidId === p.id;
+                return (
+                  <div
+                    key={p.id}
+                    className="flex items-center justify-between bg-slate-900/80 p-2.5 rounded-xl border border-slate-700/60 text-xs min-h-[46px]"
+                  >
+                    {isEditing ? (
+                      <div className="flex items-center gap-1.5 w-full">
+                        <select
+                          value={editKidAvatar}
+                          onChange={(e) => setEditKidAvatar(e.target.value)}
+                          className="bg-slate-950 border border-slate-750 rounded-lg px-1.5 py-1 text-sm cursor-pointer"
+                        >
+                          {AVATAR_OPTIONS.map((a) => (
+                            <option key={a} value={a}>
+                              {a}
+                            </option>
+                          ))}
+                        </select>
+                        <input
+                          type="text"
+                          value={editKidName}
+                          onChange={(e) => setEditKidName(e.target.value)}
+                          placeholder="Name"
+                          autoFocus
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                              e.preventDefault();
+                              handleSaveEditKid(p.id);
+                            } else if (e.key === 'Escape') {
+                              setEditingKidId(null);
+                            }
+                          }}
+                          className="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-sky-500 font-semibold"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleSaveEditKid(p.id)}
+                          className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 transition-colors cursor-pointer"
+                          title="Save child name"
+                        >
+                          <Check className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEditingKidId(null)}
+                          className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                          title="Cancel"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    ) : (
+                      <>
+                        <div className="flex items-center gap-2">
+                          <span className="text-lg">{p.avatar}</span>
+                          <span className="font-bold text-white">{p.name}</span>
+                          <span className="text-amber-400 font-semibold font-mono">⭐ {p.stars}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => handleStartEditKid(p)}
+                            className="text-slate-400 hover:text-sky-400 p-1 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
+                            title="Edit child name"
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                          </button>
+                          {profiles.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteKid(p.id)}
+                              className="text-slate-500 hover:text-rose-400 p-1 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
+                              title="Remove profile"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                        </div>
+                      </>
+                    )}
                   </div>
-                  {profiles.length > 1 && (
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteKid(p.id)}
-                      className="text-slate-500 hover:text-rose-400 p-1"
-                      title="Remove profile"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Add new child form */}

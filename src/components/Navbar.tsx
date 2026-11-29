@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Bot, Star, Flame, Sparkles, MessageCircle, Award, Settings, Plus, Volume2 } from 'lucide-react';
+import { Bot, Star, Flame, Sparkles, MessageCircle, Award, Settings, Plus, Volume2, Pencil } from 'lucide-react';
 import { KidProfile } from '../types';
 import { audioService } from '../services/audioService';
 
@@ -7,6 +7,7 @@ interface NavbarProps {
   profiles: KidProfile[];
   activeKidId: string;
   onSelectKid: (kidId: string) => void;
+  onEditActiveKid?: () => void;
   onOpenNewTask: () => void;
   onOpenChat: () => void;
   onOpenRewards: () => void;
@@ -17,6 +18,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   profiles,
   activeKidId,
   onSelectKid,
+  onEditActiveKid,
   onOpenNewTask,
   onOpenChat,
   onOpenRewards,
@@ -97,11 +99,31 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </button>
                 );
               })}
+              {onEditActiveKid && (
+                <button
+                  type="button"
+                  onClick={onEditActiveKid}
+                  className="p-1.5 text-slate-400 hover:text-sky-300 rounded-xl hover:bg-slate-700/60 transition-colors ml-0.5 cursor-pointer"
+                  title="Edit active child name"
+                >
+                  <Pencil className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
           ) : (
             <div className="flex items-center gap-1.5 bg-slate-800/90 px-3 py-1.5 rounded-2xl border border-slate-700/60 text-xs sm:text-sm font-semibold text-slate-200">
               <span>{activeKid?.avatar}</span>
               <span>{activeKid?.name}</span>
+              {onEditActiveKid && (
+                <button
+                  type="button"
+                  onClick={onEditActiveKid}
+                  className="p-1 text-slate-400 hover:text-sky-300 rounded-lg hover:bg-slate-750 transition-colors ml-1 cursor-pointer"
+                  title="Edit child name"
+                >
+                  <Pencil className="w-3 h-3" />
+                </button>
+              )}
             </div>
           )}
 

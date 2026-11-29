@@ -17,7 +17,8 @@ import {
   RotateCcw,
   Zap,
   MessageCircle,
-  HelpCircle
+  HelpCircle,
+  Pencil
 } from 'lucide-react';
 import { TaskItem, KidProfile, BotSettings, Badge } from './types';
 import { storageService } from './services/storageService';
@@ -32,6 +33,7 @@ import { TaskFormModal } from './components/TaskFormModal';
 import { GeminiChatModal } from './components/GeminiChatModal';
 import { RewardsModal } from './components/RewardsModal';
 import { SettingsModal } from './components/SettingsModal';
+import { EditKidModal } from './components/EditKidModal';
 
 export const App: React.FC = () => {
   const [tasks, setTasks] = useState<TaskItem[]>(() => storageService.getTasks());
@@ -49,6 +51,7 @@ export const App: React.FC = () => {
   const [isChatOpen, setIsChatOpen] = useState<boolean>(false);
   const [isRewardsOpen, setIsRewardsOpen] = useState<boolean>(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
+  const [editingKid, setEditingKid] = useState<KidProfile | null>(null);
 
   // Filter state
   const [filterStatus, setFilterStatus] = useState<'all' | 'pending' | 'completed'>('all');
@@ -164,6 +167,24 @@ export const App: React.FC = () => {
     );
   };
 
+  const handleUpdateKid = (updatedKid: KidProfile, oldName?: string) => {
+    setProfiles((prev) => prev.map((p) => (p.id === updatedKid.id ? updatedKid : p)));
+    // If the child name was modified, update default or existing task voice lines referring to old name
+    if (oldName && oldName.trim() && oldName.trim() !== updatedKid.name.trim()) {
+      setTasks((prev) =>
+        prev.map((task) => {
+          if (task.kidId === updatedKid.id && task.voiceMessage.includes(oldName)) {
+            return {
+              ...task,
+              voiceMessage: task.voiceMessage.split(oldName).join(updatedKid.name)
+            };
+          }
+          return task;
+        })
+      );
+    }
+  };
+
   // When task is finished either via modal or directly on card
   const handleFinishTask = async (task: TaskItem, cheerText?: string) => {
     audioService.playSuccess();
@@ -217,6 +238,7 @@ export const App: React.FC = () => {
         profiles={profiles}
         activeKidId={activeKidId}
         onSelectKid={(id) => setActiveKidId(id)}
+        onEditActiveKid={() => setEditingKid(activeKid)}
         onOpenNewTask={() => {
           setEditingTask(null);
           setIsTaskFormOpen(true);
@@ -277,10 +299,22 @@ export const App: React.FC = () => {
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
             {/* Kid Avatar & Name */}
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-tr from-sky-400 via-purple-500 to-pink-500 p-1 shadow-lg shadow-sky-500/20 flex-shrink-0">
+              <div
+                onClick={() => setEditingKid(activeKid)}
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl p-1 shadow-lg shadow-sky-500/20 flex-shrink-0 cursor-pointer group relative transition-transform hover:scale-105"
+                style={{
+                  background: activeKid?.color
+                    ? `linear-gradient(135deg, ${activeKid.color}, #6366f1, #ec4899)`
+                    : 'linear-gradient(to top right, #38bdf8, #a855f7, #ec4899)'
+                }}
+                title="Click to edit child name & avatar"
+              >
                 <div className="w-full h-full bg-slate-900 rounded-[22px] flex items-center justify-center text-3xl sm:text-4xl">
                   {activeKid?.avatar || '🦁'}
                 </div>
+                <span className="absolute -bottom-1 -right-1 bg-slate-800 text-sky-400 p-1 rounded-full border border-slate-700 shadow opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Pencil className="w-3 h-3" />
+                </span>
               </div>
 
               <div>
@@ -288,9 +322,19 @@ export const App: React.FC = () => {
                   <Bot className="w-3.5 h-3.5" />
                   <span>RoboBuddy Mission Control</span>
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-black text-white">
-                  Hey, {activeKid?.name || 'Kid'}! Ready for today?
-                </h1>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h1 className="text-2xl sm:text-3xl font-black text-white">
+                    Hey, {activeKid?.name || 'Kid'}! Ready for today?
+                  </h1>
+                  <button
+                    onClick={() => setEditingKid(activeKid)}
+                    className="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-sky-300 border border-slate-700/60 transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold shadow-sm"
+                    title="Edit child's name"
+                  >
+                    <Pencil className="w-3.5 h-3.5 text-sky-400" />
+                    <span>Edit Name</span>
+                  </button>
+                </div>
                 <p className="text-xs sm:text-sm text-slate-400 mt-1">
                   RoboBuddy will voice-remind you at your scheduled times until you click <strong className="text-emerald-400">Finish</strong>!
                 </p>
@@ -520,6 +564,15 @@ export const App: React.FC = () => {
           onSaveSettings={(newSettings) => setSettings(newSettings)}
           onSaveProfiles={(newProfiles) => setProfiles(newProfiles)}
           onClose={() => setIsSettingsOpen(false)}
+        />
+      )}
+
+      {/* Edit Child Profile Modal */}
+      {editingKid && (
+        <EditKidModal
+          kid={editingKid}
+          onSave={handleUpdateKid}
+          onClose={() => setEditingKid(null)}
         />
       )}
     </div>
