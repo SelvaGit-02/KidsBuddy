@@ -1,6 +1,6 @@
 # 🤖 RoboBuddy - Kids Voice Task Reminder & AI Companion
 
-A modern, web-based interactive voice reminder bot designed for kids to build healthy daily habits and routines (e.g., drinking water, brushing teeth, reading, packing school bag, cleaning up toys).
+A modern, web-based interactive voice reminder bot designed for kids to build healthy daily habits and routines (e.g., drinking water, brushing teeth, reading, packing school bag, cleaning up toys, etc).
 
 ---
 
